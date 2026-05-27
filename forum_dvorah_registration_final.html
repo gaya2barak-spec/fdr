@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>קורס דירקטוריות – פורום דבורה</title>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;400;500;700;900&family=Heebo:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0B1F3A;
+  --blue: #1A4A7A;
+  --blue-mid: #2563A8;
+  --blue-light: #4A90C4;
+  --gold: #C9A84C;
+  --gold-light: #E8C97A;
+  --cream: #F8F5EE;
+  --white: #FFFFFF;
+  --text: #1A1A2E;
+  --text-muted: #5A6A7A;
+  --border: rgba(26,74,122,0.15);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Heebo', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  direction: rtl;
+}
+
+/* ── HERO ── */
+.hero {
+  background: var(--navy);
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 60% 80% at 80% 50%, rgba(26,74,122,0.6) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 60% at 10% 80%, rgba(201,168,76,0.12) 0%, transparent 60%);
+}
+.hero-inner {
+  position: relative; z-index: 1;
+  max-width: 900px; margin: 0 auto;
+  padding: 3rem 2rem 2.5rem;
+  display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: start;
+}
+.hero-logos {
+  display: flex; gap: 10px; margin-bottom: 1.5rem;
+}
+.hero-badge {
+  background: rgba(201,168,76,0.2);
+  border: 1px solid rgba(201,168,76,0.4);
+  color: var(--gold-light);
+  font-size: 11px; font-weight: 500; letter-spacing: 0.5px;
+  padding: 5px 12px; border-radius: 20px;
+  font-family: 'Heebo', sans-serif;
+}
+.hero h1 {
+  font-family: 'Frank Ruhl Libre', serif;
+  font-size: clamp(24px, 4vw, 38px);
+  font-weight: 700; color: var(--white);
+  line-height: 1.25; margin-bottom: 0.5rem;
+}
+.hero-sub {
+  font-size: 15px; color: var(--gold-light);
+  font-weight: 400; margin-bottom: 1.5rem;
+  letter-spacing: 0.2px;
+}
+.hero-meta {
+  display: flex; flex-wrap: wrap; gap: 10px;
+}
+.hero-pill {
+  display: flex; align-items: center; gap: 7px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  color: rgba(255,255,255,0.85);
+  font-size: 13px; padding: 7px 14px; border-radius: 30px;
+}
+.hero-cta-col {
+  display: flex; flex-direction: column; gap: 10px; align-items: flex-end;
+  padding-top: 2.5rem;
+}
+.price-badge {
+  background: var(--gold);
+  color: var(--navy);
+  font-family: 'Frank Ruhl Libre', serif;
+  font-size: 20px; font-weight: 700;
+  padding: 12px 20px; border-radius: 12px;
+  text-align: center; white-space: nowrap;
+}
+.price-badge span { display: block; font-size: 11px; font-weight: 400; font-family: 'Heebo', sans-serif; opacity: 0.8; margin-top: 2px; }
+.cta-btn {
+  background: transparent;
+  border: 2px solid var(--gold);
+  color: var(--gold-light);
+  font-size: 13px; font-weight: 500;
+  padding: 9px 20px; border-radius: 8px;
+  cursor: pointer; white-space: nowrap;
+  font-family: 'Heebo', sans-serif;
+  transition: all 0.2s;
+  text-decoration: none; display: inline-block;
+}
+.cta-btn:hover { background: var(--gold); color: var(--navy); }
+
+/* ── INFO STRIP ── */
+.info-strip {
+  background: var(--blue);
+  display: flex; justify-content: center; gap: 2.5rem; flex-wrap: wrap;
+  padding: 0.9rem 2rem;
+}
+.info-strip-item {
+  display: flex; align-items: center; gap: 7px;
+  color: rgba(255,255,255,0.9); font-size: 13px;
+}
+.info-strip-item svg { opacity: 0.75; flex-shrink: 0; }
+
+/* ── MAIN LAYOUT ── */
+.page { max-width: 900px; margin: 0 auto; padding: 2rem; display: grid; grid-template-columns: 1fr 320px; gap: 1.5rem; align-items: start; }
+
+/* ── CONTENT CARDS ── */
+.card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+.card:last-child { margin-bottom: 0; }
+.card-title {
+  font-family: 'Frank Ruhl Libre', serif;
+  font-size: 17px; font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 1rem;
+  display: flex; align-items: center; gap: 9px;
+}
+.card-title-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
+
+.item-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.item-list li {
+  display: flex; align-items: flex-start; gap: 10px;
+  font-size: 14px; color: var(--text-muted); line-height: 1.6;
+}
+.li-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--blue-light); margin-top: 8px; flex-shrink: 0; }
+
+.prereq-row {
+  display: flex; align-items: center; gap: 10px;
+  background: #EFF6FF; border-radius: 9px; padding: 10px 14px;
+  margin-bottom: 8px; font-size: 13px; color: var(--blue);
+}
+.prereq-check { color: #22A06B; flex-shrink: 0; }
+
+/* ── CHATBOT ── */
+.chat-panel {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  position: sticky; top: 1.5rem;
+  box-shadow: 0 4px 24px rgba(11,31,58,0.08);
+}
+.chat-head {
+  background: linear-gradient(135deg, var(--navy), var(--blue));
+  padding: 1rem 1.1rem;
+  display: flex; align-items: center; gap: 10px;
+}
+.chat-avatar {
+  width: 38px; height: 38px; border-radius: 50%;
+  background: rgba(255,255,255,0.15);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; flex-shrink: 0;
+}
+.chat-head-text .name { font-size: 14px; font-weight: 500; color: white; }
+.chat-head-text .status { font-size: 11px; color: rgba(255,255,255,0.7); display: flex; align-items: center; gap: 5px; }
+.status-dot { width: 6px; height: 6px; border-radius: 50%; background: #4ADE80; display: inline-block; }
+
+.chat-body {
+  height: 380px; overflow-y: auto;
+  padding: 1rem; display: flex; flex-direction: column; gap: 10px;
+  background: #F7F9FC;
+}
+.msg { display: flex; flex-direction: column; }
+.bubble {
+  padding: 9px 13px; border-radius: 12px;
+  font-size: 13px; line-height: 1.55; max-width: 90%;
+  word-wrap: break-word;
+}
+.bot .bubble {
+  background: var(--white); border: 1px solid var(--border);
+  align-self: flex-end; border-top-right-radius: 3px;
+  color: var(--text);
+}
+.usr .bubble {
+  background: var(--blue); color: white;
+  align-self: flex-start; border-top-left-radius: 3px;
+}
+.msg-time { font-size: 10px; color: #9AAABB; margin-top: 3px; }
+.bot .msg-time { text-align: right; }
+.usr .msg-time { text-align: left; }
+
+.opts { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
+.opt-btn {
+  background: white; border: 1px solid #CBD8E8;
+  border-radius: 8px; padding: 8px 12px;
+  font-size: 12px; cursor: pointer; text-align: right;
+  color: var(--blue); font-family: 'Heebo', sans-serif;
+  transition: all 0.15s;
+}
+.opt-btn:hover { background: #EFF6FF; border-color: var(--blue-mid); }
+.opt-btn:disabled { opacity: 0.5; cursor: default; }
+
+.chat-foot {
+  display: flex; gap: 8px; padding: 0.75rem;
+  border-top: 1px solid var(--border);
+  background: white;
+}
+.chat-in {
+  flex: 1; border: 1px solid #CBD8E8; border-radius: 20px;
+  padding: 8px 14px; font-size: 13px;
+  font-family: 'Heebo', sans-serif; color: var(--text);
+  background: #F7F9FC; outline: none;
+}
+.chat-in:focus { border-color: var(--blue-mid); }
+.send-btn {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--blue); border: none;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; flex-shrink: 0; color: white;
+  transition: background 0.15s;
+}
+.send-btn:hover { background: var(--navy); }
+
+.result-ok {
+  background: #ECFDF5; border: 1px solid #A7F3D0;
+  border-radius: 10px; padding: 12px; font-size: 13px;
+  color: #065F46; line-height: 1.6;
+}
+.result-no {
+  background: #FEF2F2; border: 1px solid #FECACA;
+  border-radius: 10px; padding: 12px; font-size: 13px;
+  color: #7F1D1D; line-height: 1.6;
+}
+
+/* ── FOOTER ── */
+footer {
+  text-align: center; padding: 2rem;
+  font-size: 12px; color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  margin-top: 1rem;
+}
+
+/* ── SAVING INDICATOR ── */
+.saving-msg {
+  font-size: 11px; color: #22A06B;
+  text-align: center; padding: 4px 0;
+  display: none;
+}
+
+@media (max-width: 680px) {
+  .page { grid-template-columns: 1fr; padding: 1rem; }
+  .hero-inner { grid-template-columns: 1fr; }
+  .hero-cta-col { align-items: flex-start; flex-direction: row; flex-wrap: wrap; }
+  .chat-panel { position: static; }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-logos">
+        <span class="hero-badge">🐝 פורום דבורה</span>
+        <span class="hero-badge">להב פיתוח מנהלים</span>
+      </div>
+      <h1>דירקטוריות ונושאות משרה בכירה<br>בתחום החוץ והביטחון</h1>
+      <p class="hero-sub">הקורס המוביל והמקצועי בישראל להכשרת דירקטוריות</p>
+      <div class="hero-meta">
+        <span class="hero-pill">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          21 באוקטובר 2025
+        </span>
+        <span class="hero-pill">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          ימי ג׳ | 16:00–20:15
+        </span>
+        <span class="hero-pill">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+          אוניברסיטת תל אביב | 15 מפגשים
+        </span>
+      </div>
+    </div>
+    <div class="hero-cta-col">
+      <div class="price-badge">6,700 ₪ + מע"מ<span>7,906 ₪ כולל מע"מ</span></div>
+      <a href="#chatbot" class="cta-btn">הגישי מועמדות ←</a>
+    </div>
+  </div>
+</header>
+
+<!-- INFO STRIP -->
+<div class="info-strip">
+  <div class="info-strip-item">
+    <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+    מקומות מוגבלים
+  </div>
+  <div class="info-strip-item">
+    <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+    תעודת הסמכה מטעם להב
+  </div>
+  <div class="info-strip-item">
+    <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+    זום — לינק יישלח למאושרות
+  </div>
+  <div class="info-strip-item">
+    <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+    פרונטלי + שני סיורים
+  </div>
+</div>
+
+<!-- MAIN -->
+<main class="page">
+  <div>
+    <div class="card">
+      <div class="card-title"><span class="card-title-dot"></span>מטרות התכנית</div>
+      <ul class="item-list">
+        <li><span class="li-dot"></span>ידע והבנה מעמיקה לתפקוד מיטבי ויעיל בעבודת הדירקטור ועבודה מול דירקטוריונים</li>
+        <li><span class="li-dot"></span>ארגז כלים יישומי להתמודדות עם דילמות אסטרטגיות וניהוליות</li>
+        <li><span class="li-dot"></span>רישות — למידה לצד נושאי תפקידים הבכירים בעולם העסקים והממשל בישראל</li>
+        <li><span class="li-dot"></span>תעודת הסמכה מטעם להב, אפשרות הצטרפות לאיגוד הדירקטורים בארץ</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="card-title-dot"></span>נושאים מרכזיים</div>
+      <ul class="item-list">
+        <li><span class="li-dot"></span>הדירקטוריון המודרני · חובת הזהירות והאמונים · מדיניות תגמול נושאי משרה</li>
+        <li><span class="li-dot"></span>דוחות כספיים ויחסים פיננסיים · בקרה וביקורת · סייבר ו-AI לדירקטורים</li>
+        <li><span class="li-dot"></span>כלל שיקול הדעת העסקי (BJR) · מגמות ESG ועתידיות</li>
+        <li><span class="li-dot"></span>אתגרי ביטחון ומגמות · עולם החוץ והמפה הבינלאומית · מנהיגות נשית</li>
+        <li><span class="li-dot"></span>סימולציה של ניהול ישיבת דירקטוריון</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="card-title-dot"></span>דרישות סף</div>
+      <div class="prereq-row"><span class="prereq-check">✓</span> תואר ראשון לפחות ממוסד אקדמי מוכר</div>
+      <div class="prereq-row"><span class="prereq-check">✓</span> מינימום 10 שנות ניסיון ניהולי</div>
+      <div class="prereq-row"><span class="prereq-check">✓</span> נושאת משרה, חברת דירקטוריון, או עובדת מול דירקטוריונים / רקע בתחומי ביטחון וחוץ</div>
+    </div>
+  </div>
+
+  <!-- CHATBOT -->
+  <div id="chatbot">
+    <div class="chat-panel">
+      <div class="chat-head">
+        <div class="chat-avatar">🐝</div>
+        <div class="chat-head-text">
+          <div class="name">נציגת פורום דבורה</div>
+          <div class="status"><span class="status-dot"></span>מענה אוטומטי · זמינה עכשיו</div>
+        </div>
+      </div>
+      <div class="chat-body" id="chatBody"></div>
+      <div class="saving-msg" id="savingMsg">✓ הפרטים נשמרו בהצלחה</div>
+      <div class="chat-foot" id="chatFoot">
+        <button class="send-btn" onclick="sendMsg()" aria-label="שלחי">
+          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
+        <input class="chat-in" id="chatIn" placeholder="כתבי כאן..." onkeydown="if(event.key==='Enter')sendMsg()" dir="rtl" />
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  © פורום דבורה · להב פיתוח מנהלים ע"ש דניאל רקנאטי בע"מ · 03-6406626 · info@lahav.ac.il
+</footer>
+
+<script>
+// ─── CONFIGURATION ───────────────────────────────────────────
+// הכנס כאן את ה-URL של ה-Apps Script שלך אחרי שתיצרי אותו
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby3XOq_zRGpeOJmN0nk3x0wUJLXHUuIQDYiUQmIIRYwIZ2uTq8O7UXrQBO-MVJQ47WH/exec';
+// ─────────────────────────────────────────────────────────────
+
+const body = document.getElementById('chatBody');
+const input = document.getElementById('chatIn');
+const foot = document.getElementById('chatFoot');
+const savingMsg = document.getElementById('savingMsg');
+
+let userData = {};
+let currentSubmit = null;
+
+function ts() {
+  const n = new Date();
+  return n.getHours().toString().padStart(2,'0') + ':' + n.getMinutes().toString().padStart(2,'0');
+}
+
+function addBot(html, isHTML) {
+  const d = document.createElement('div');
+  d.className = 'msg bot';
+  const b = document.createElement('div');
+  b.className = 'bubble';
+  if (isHTML) b.innerHTML = html; else b.textContent = html;
+  const t = document.createElement('div');
+  t.className = 'msg-time'; t.textContent = ts();
+  d.appendChild(b); d.appendChild(t);
+  body.appendChild(d);
+  body.scrollTop = body.scrollHeight;
+  return b;
+}
+
+function addUser(text) {
+  const d = document.createElement('div');
+  d.className = 'msg usr';
+  const b = document.createElement('div');
+  b.className = 'bubble'; b.textContent = text;
+  const t = document.createElement('div');
+  t.className = 'msg-time'; t.textContent = ts();
+  d.appendChild(b); d.appendChild(t);
+  body.appendChild(d);
+  body.scrollTop = body.scrollHeight;
+}
+
+function typing(cb) {
+  const d = document.createElement('div');
+  d.className = 'msg bot';
+  d.innerHTML = '<div class="bubble" style="color:#9AAABB;font-size:12px">מקלידה...</div>';
+  body.appendChild(d);
+  body.scrollTop = body.scrollHeight;
+  setTimeout(() => { body.removeChild(d); cb(); }, 850);
+}
+
+function addOpts(opts, onPick) {
+  const d = document.createElement('div');
+  d.className = 'msg bot';
+  const w = document.createElement('div');
+  w.className = 'opts';
+  opts.forEach(o => {
+    const btn = document.createElement('button');
+    btn.className = 'opt-btn'; btn.textContent = o.label;
+    btn.onclick = () => {
+      w.querySelectorAll('button').forEach(b => b.disabled = true);
+      addUser(o.label);
+      setTimeout(() => onPick(o.value), 300);
+    };
+    w.appendChild(btn);
+  });
+  d.appendChild(w);
+  body.appendChild(d);
+  body.scrollTop = body.scrollHeight;
+}
+
+function sendMsg() { if (currentSubmit) currentSubmit(); }
+
+function showInput(placeholder, cb) {
+  foot.style.display = 'flex';
+  input.placeholder = placeholder;
+  input.value = ''; input.focus();
+  currentSubmit = () => {
+    const v = input.value.trim(); if (!v) return;
+    input.value = ''; addUser(v); foot.style.display = 'none';
+    currentSubmit = null;
+    cb(v);
+  };
+}
+
+async function saveToSheets(data) {
+  if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL === '') return;
+  try {
+    await fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    });
+    savingMsg.style.display = 'block';
+    setTimeout(() => savingMsg.style.display = 'none', 3000);
+  } catch(e) { console.log('Sheets save failed', e); }
+}
+
+// ── FLOW ──────────────────────────────────────────────────────
+function start() {
+  foot.style.display = 'none';
+  typing(() => {
+    addBot('שלום! ברוכה הבאה לדף ההרשמה של פורום דבורה 🐝\n\nאני כאן לעזור לך לבדוק התאמה ולרשום אותך לקורס. נתחיל?');
+    setTimeout(() => addOpts([
+      {label: 'כן, בואי נתחיל!', value: 'yes'},
+      {label: 'יש לי שאלה קודם', value: 'q'}
+    ], v => {
+      if (v === 'q') {
+        typing(() => {
+          addBot('בשמחה! ניתן לפנות אלינו:\n📞 03-6406626\n📧 info@lahav.ac.il\n\nנמשיך לתהליך?');
+          setTimeout(() => addOpts([{label: 'כן, נמשיך ←', value: 'go'}], () => step1Name()), 400);
+        });
+      } else { step1Name(); }
+    }), 400);
+  });
+}
+
+function step1Name() {
+  typing(() => {
+    addBot('מעולה! נתחיל עם כמה פרטים.\n\nמה שמך המלא?');
+    showInput('שם מלא...', v => { userData.name = v; setTimeout(step2Phone, 400); });
+  });
+}
+function step2Phone() {
+  typing(() => {
+    addBot('מה מספר הטלפון שלך?');
+    showInput('טלפון נייד...', v => { userData.phone = v; setTimeout(step3Email, 400); });
+  });
+}
+function step3Email() {
+  typing(() => {
+    addBot('ומה כתובת המייל שלך?');
+    showInput('כתובת מייל...', v => { userData.email = v; setTimeout(step4Age, 400); });
+  });
+}
+function step4Age() {
+  typing(() => {
+    addBot('כמה את בת?');
+    showInput('גיל...', v => { userData.age = v; setTimeout(step5Degree, 400); });
+  });
+}
+function step5Degree() {
+  typing(() => {
+    addBot('תודה ' + userData.name.split(' ')[0] + '! עכשיו 3 שאלות קצרות לבדיקת התאמה.\n\nמה הדרגה האקדמית הגבוהה ביותר שלך?');
+    addOpts([
+      {label: 'תואר ראשון', value: 'first'},
+      {label: 'תואר שני', value: 'second'},
+      {label: 'תואר שלישי / דוקטורט', value: 'phd'},
+      {label: 'ללא תואר אקדמי', value: 'none'}
+    ], v => { userData.degree = v; setTimeout(step6Exp, 400); });
+  });
+}
+function step6Exp() {
+  typing(() => {
+    addBot('כמה שנות ניסיון ניהולי יש לך?');
+    addOpts([
+      {label: 'פחות מ-10 שנים', value: 'low'},
+      {label: '10–15 שנים', value: 'mid'},
+      {label: 'מעל 15 שנים', value: 'high'}
+    ], v => { userData.experience = v; setTimeout(step7Background, 400); });
+  });
+}
+function step7Background() {
+  typing(() => {
+    addBot('האם יש לך רקע בתחומי הביטחון או החוץ?');
+    addOpts([
+      {label: 'כן, יש לי רקע בביטחון / חוץ', value: 'yes'},
+      {label: 'אני חברת דירקטוריון / עובדת מול דירקטוריונים', value: 'board'},
+      {label: 'לא, אין לי רקע בתחומים אלה', value: 'no'}
+    ], v => { userData.background = v; setTimeout(showResult, 400); });
+  });
+}
+
+function showResult() {
+  const ok = userData.degree !== 'none'
+    && userData.experience !== 'low'
+    && (userData.background === 'yes' || userData.background === 'board');
+
+  userData.status = ok ? 'מאושרת' : 'לא מתאימה';
+  userData.timestamp = new Date().toLocaleString('he-IL');
+
+  saveToSheets(userData);
+
+  if (ok) {
+    typing(() => {
+      addBot(`<div class="result-ok"><strong>🎉 כל הכבוד ${userData.name.split(' ')[0]}!</strong><br><br>את עומדת בדרישות הסף לקורס.<br><br>📱 ${userData.phone}<br>📧 ${userData.email}<br><br>נציגת הפורום תחזור אליך בקרוב עם טופס רישום רשמי ופרטי תשלום.<br><br><strong>פרטי הקורס:</strong><br>📅 21 באוקטובר 2025 | ימי ג׳ 16:00–20:15<br>📍 אוניברסיטת תל אביב | 15 מפגשים<br>💰 6,700 ₪ + מע"מ</div>`, true);
+    });
+  } else {
+    let reason = '';
+    if (userData.degree === 'none') reason = 'הקורס דורש תואר אקדמי ראשון לפחות.';
+    else if (userData.experience === 'low') reason = 'הקורס דורש מינימום 10 שנות ניסיון ניהולי.';
+    else reason = 'הקורס מיועד לנושאות משרה, חברות דירקטוריון, או בעלות רקע בתחומי ביטחון/חוץ.';
+    typing(() => {
+      addBot(`<div class="result-no"><strong>תודה על פנייתך, ${userData.name.split(' ')[0]}</strong><br><br>לצערנו, לא ניתן לאשר השתתפות בשלב זה.<br><br>${reason}<br><br>לפרטים: 03-6406626 | info@lahav.ac.il</div>`, true);
+    });
+  }
+}
+
+setTimeout(start, 500);
+</script>
+</body>
+</html>
